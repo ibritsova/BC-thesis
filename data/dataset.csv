@@ -1,0 +1,301 @@
+word,gloss,cefr_level,concreteness
+apple,"a round fruit with red, green, or yellow skin",A1,concrete
+arm,the long part of the body between the shoulder and the hand,A1,concrete
+baby,a very young child who cannot yet walk or talk,A1,concrete
+bag,a container made of soft material used for carrying things,A1,concrete
+ball,a round object used in games and sports,A1,concrete
+bed,a piece of furniture on which a person sleeps,A1,concrete
+bird,an animal with feathers and wings that can usually fly,A1,concrete
+boat,a small vessel used to travel on water,A1,concrete
+bus,a large vehicle that carries passengers along fixed routes,A1,concrete
+cake,a sweet baked food made from flour and eggs,A1,concrete
+car,a road vehicle with four wheels powered by an engine,A1,concrete
+cat,a small furry domesticated animal often kept as a pet,A1,concrete
+desk,a piece of furniture with a flat top used for working,A1,concrete
+dog,a common domesticated animal often kept as a pet,A1,concrete
+door,a movable panel used to open or close an entrance,A1,concrete
+egg,an oval food item produced by a bird,A1,concrete
+foot,the part of the body at the lower end of the leg,A1,concrete
+glass,a hard transparent material used to make windows and containers,A1,concrete
+hat,a covering worn on the head,A1,concrete
+house,a building in which people live,A1,concrete
+key,a small metal object used to lock or unlock something,A1,concrete
+kitchen,the room in a house where food is prepared and cooked,A1,concrete
+leg,the part of the body used for standing and walking,A1,concrete
+pencil,a thin wooden stick with graphite used for writing,A1,concrete
+rice,small white or brown grains eaten as food,A1,concrete
+sky,the expanse of air and clouds above the earth,A1,concrete
+sun,the star at the centre of the solar system that gives light and heat,A1,concrete
+table,"a piece of furniture with a flat surface supported by legs, used for eating or working",A1,concrete
+tree,a tall plant with a wooden trunk and branches,A1,concrete
+window,an opening in a wall filled with glass to let in light,A1,concrete
+afternoon,the time between midday and evening,A1,semi-abstract
+age,the number of years a person has lived,A1,semi-abstract
+birthday,the anniversary of the day a person was born,A1,semi-abstract
+breakfast,the first meal eaten in the morning,A1,semi-abstract
+city,a large and important town,A1,semi-abstract
+class,a group of students taught together,A1,semi-abstract
+colour,"a visual quality of an object, such as red or blue",A1,semi-abstract
+corner,"the point where two edges, walls, or roads meet",A1,semi-abstract
+country,a nation with its own land and government,A1,semi-abstract
+evening,the part of the day between afternoon and night,A1,semi-abstract
+family,a group of people related to one another,A1,semi-abstract
+friend,a person you know well and like,A1,semi-abstract
+garden,an area of land near a house used for growing plants,A1,semi-abstract
+morning,the early part of the day before noon,A1,semi-abstract
+season,"one of the four periods of the year: spring, summer, autumn, or winter",A1,semi-abstract
+fun,enjoyment or amusement,A1,abstract
+health,the state of being physically and mentally well,A1,abstract
+idea,a thought or suggestion formed in the mind,A1,abstract
+luck,success or failure brought by chance rather than effort,A1,abstract
+noise,a sound especially a loud or unpleasant one,A1,abstract
+airport,a place where aircraft take off and land,A2,concrete
+bakery,a shop where bread and cakes are made and sold,A2,concrete
+bedroom,a room used primarily for sleeping,A2,concrete
+bicycle,a vehicle with two wheels that you move by pedalling,A2,concrete
+boulder,a very large rounded rock,A2,concrete
+bracelet,a piece of jewellery worn around the wrist,A2,concrete
+camera,a device used to take photographs or videos,A2,concrete
+candle,a stick of wax with a wick that is lit to give light,A2,concrete
+ceiling,the upper inside surface of a room,A2,concrete
+cheese,a solid food made from pressed milk,A2,concrete
+chimney,a vertical pipe that carries smoke from a fire out of a building,A2,concrete
+cupboard,a piece of furniture with doors used for storing things,A2,concrete
+drawer,a sliding box-like container built into a piece of furniture,A2,concrete
+envelope,a flat paper container used for sending letters,A2,concrete
+glove,a covering for the hand with a separate part for each finger,A2,concrete
+jacket,a short outer garment with sleeves reaching to the waist,A2,concrete
+lamp,a device that produces artificial light,A2,concrete
+laptop,a small portable personal computer,A2,concrete
+mountain,a very high area of land with steep sides,A2,concrete
+necklace,a piece of jewellery worn around the neck,A2,concrete
+notebook,a book with blank pages used for writing notes,A2,concrete
+oven,a box-shaped kitchen appliance used for baking and roasting food,A2,concrete
+pillar,a tall vertical structure used to support a building,A2,concrete
+poster,a large printed picture or notice fixed to a wall,A2,concrete
+scarf,a piece of cloth worn around the neck for warmth,A2,concrete
+accident,an unexpected event that causes damage or injury,A2,semi-abstract
+appointment,an arrangement to meet someone at a particular time,A2,semi-abstract
+area,a part of a place or region,A2,semi-abstract
+childhood,the period of a person's life when they are a child,A2,semi-abstract
+decade,a period of ten years,A2,semi-abstract
+district,an area of a town or country,A2,semi-abstract
+habit,something you do regularly and often without thinking,A2,semi-abstract
+language,a system of words and grammar used by people of a country,A2,semi-abstract
+meal,an occasion when food is eaten,A2,semi-abstract
+memory,"something you remember, or the ability to remember things",A2,semi-abstract
+mistake,an action or judgement that turns out to be wrong,A2,semi-abstract
+opportunity,a situation that makes it possible to do something,A2,semi-abstract
+period,a length of time,A2,semi-abstract
+village,a small settlement in the countryside,A2,semi-abstract
+weekend,Saturday and Sunday,A2,semi-abstract
+anger,a strong feeling of displeasure or annoyance,A2,abstract
+beauty,the quality of being very attractive or pleasing to the senses,A2,abstract
+danger,the possibility of being harmed or killed,A2,abstract
+difficulty,something that causes problems or requires effort,A2,abstract
+freedom,the state of being free to act or speak as you choose,A2,abstract
+happiness,the state of feeling very pleased and content,A2,abstract
+importance,the quality of being significant or of great value,A2,abstract
+kindness,the quality of being friendly and generous to others,A2,abstract
+patience,the ability to wait for a long time without becoming annoyed,A2,abstract
+peace,a state without war or conflict,A2,abstract
+ambulance,a vehicle used to transport ill or injured people to hospital,B1,concrete
+cinder,a small piece of partly burnt coal or wood,B1,concrete
+cliff,a high steep area of rock especially next to the sea,B1,concrete
+cobweb,a fine net of threads made by a spider,B1,concrete
+crystal,a clear hard mineral with a regular geometric shape,B1,concrete
+cactus,a plant with thick stems and sharp spines that grows in dry regions,B1,concrete
+diamond,a very hard precious gemstone that is clear and bright,B1,concrete
+fern,a plant with feathery leaves and no flowers that grows in damp places,B1,concrete
+glacier,a large slow-moving mass of ice in a mountain valley,B1,concrete
+helmet,a hard protective covering worn on the head,B1,concrete
+jungle,a dense tropical forest with thick vegetation,B1,concrete
+kettle,a container with a lid and spout used for boiling water,B1,concrete
+laboratory,a room or building equipped for scientific experiments,B1,concrete
+monument,a structure built to remember a person or historical event,B1,concrete
+pebble,a small smooth rounded stone,B1,concrete
+razor,a sharp-edged instrument used for shaving,B1,concrete
+sculpture,a work of art created by shaping stone or other materials,B1,concrete
+skeleton,the framework of bones supporting the body of a person or animal,B1,concrete
+thorn,a sharp pointed growth on the stem of a plant,B1,concrete
+volcano,a mountain that can erupt sending out lava and ash,B1,concrete
+audience,a group of people watching or listening to a performance,B1,semi-abstract
+behaviour,the way a person or animal acts in a particular situation,B1,semi-abstract
+century,a period of one hundred years,B1,semi-abstract
+circumstance,a condition or fact connected with a situation or event,B1,semi-abstract
+community,a group of people living in the same area or sharing common interests,B1,semi-abstract
+consequence,a result or effect of an action or situation,B1,semi-abstract
+destination,the place someone is travelling to,B1,semi-abstract
+diversity,a range of different things or people,B1,semi-abstract
+election,the process of choosing a representative by voting,B1,semi-abstract
+generation,all the people born at approximately the same time,B1,semi-abstract
+heritage,the traditions and history passed down from previous generations,B1,semi-abstract
+industry,the production of goods in factories on a large scale,B1,semi-abstract
+neighbourhood,the area near where you live,B1,semi-abstract
+era,a long distinct period of history,B1,semi-abstract
+parliament,the group of elected representatives who make laws in a country,B1,semi-abstract
+achievement,something accomplished successfully through effort,B1,abstract
+ambition,a strong desire to be successful or to achieve something,B1,abstract
+anxiety,a feeling of worry and unease about future events,B1,abstract
+awareness,knowledge or understanding of a situation or fact,B1,abstract
+boredom,the state of feeling uninterested and lacking stimulation,B1,abstract
+confidence,a feeling of certainty about your own abilities,B1,abstract
+courage,the ability to do something difficult despite feeling afraid,B1,abstract
+curiosity,a strong desire to know or learn about something,B1,abstract
+depression,a mental condition causing persistent sadness and loss of interest,B1,abstract
+empathy,the ability to understand and share the feelings of another person,B1,abstract
+grief,deep sorrow caused by loss or bereavement,B1,abstract
+guilt,the feeling of having done something wrong,B1,abstract
+prosperity,the state of being successful and having wealth,B1,abstract
+satisfaction,a feeling of pleasure from achieving or getting something you wanted,B1,abstract
+wisdom,the ability to make good decisions based on experience and knowledge,B1,abstract
+alloy,a material made by mixing two or more metals together,B2,concrete
+antenna,a device for sending or receiving radio or television signals,B2,concrete
+archipelago,a group of islands,B2,concrete
+artefact,an object made by a human being from an earlier period of history,B2,concrete
+avalanche,a large mass of snow and ice that falls rapidly down a mountain,B2,concrete
+cobblestone,a rounded stone used to pave roads and streets,B2,concrete
+crevice,a narrow crack or opening in a rock or wall,B2,concrete
+debris,pieces of broken or destroyed material scattered around,B2,concrete
+fjord,a long narrow sea inlet between steep cliffs,B2,concrete
+fossil,the remains of a prehistoric animal or plant preserved in rock,B2,concrete
+geyser,a natural spring that periodically sends hot water into the air,B2,concrete
+lattice,a framework of crossed strips of material forming a diagonal pattern,B2,concrete
+membrane,a thin flexible layer of tissue covering or lining a surface,B2,concrete
+prism,a transparent block that separates white light into the colours of the spectrum,B2,concrete
+quartz,a hard mineral found in many rocks and used in electronic devices,B2,concrete
+adolescence,the period of development between childhood and adulthood,B2,semi-abstract
+bureaucracy,a system of government with many complex rules and official processes,B2,semi-abstract
+census,an official count of the population of a country,B2,semi-abstract
+conspiracy,a secret plan made by a group of people to do something harmful,B2,semi-abstract
+curriculum,the subjects included in a course of study at a school or university,B2,semi-abstract
+diplomacy,the management of relations between countries,B2,semi-abstract
+epidemic,a widespread occurrence of a disease in a community at a particular time,B2,semi-abstract
+hierarchy,a system in which people or things are ranked according to importance,B2,semi-abstract
+ideology,a set of beliefs that forms the basis of a political or economic system,B2,semi-abstract
+infrastructure,"the basic physical systems of a country, such as roads, power, and water",B2,semi-abstract
+legislature,the body of elected representatives with the power to make laws,B2,semi-abstract
+migration,the movement of people or animals from one place to another,B2,semi-abstract
+municipality,a town or district with its own local government,B2,semi-abstract
+prototype,the first model of something from which later versions are developed,B2,semi-abstract
+sovereignty,the full right and power of a governing body to rule itself,B2,semi-abstract
+accountability,the fact of being responsible for your actions and having to explain them,B2,abstract
+alienation,a feeling of being isolated and separated from society,B2,abstract
+ambiguity,the quality of having more than one possible meaning or interpretation,B2,abstract
+autonomy,the right or ability to govern oneself or make independent decisions,B2,abstract
+complacency,self-satisfaction that prevents you from noticing or addressing problems,B2,abstract
+contradiction,a combination of statements or facts that cannot both be true,B2,abstract
+credibility,the quality of being trusted and believed,B2,abstract
+cynicism,a belief that people are motivated purely by self-interest,B2,abstract
+deterioration,the process of becoming worse in quality or condition,B2,abstract
+discrepancy,a difference between things that should be the same,B2,abstract
+dogma,a principle or set of principles held by an authority as absolutely true,B2,abstract
+fidelity,faithfulness and loyalty to a person or cause,B2,abstract
+gratitude,the feeling of being thankful for something received,B2,abstract
+hypocrisy,the practice of claiming to have beliefs that your actions contradict,B2,abstract
+integrity,the quality of being honest and having strong moral principles,B2,abstract
+legitimacy,the quality of being in accordance with the law or accepted standards,B2,abstract
+nostalgia,a sentimental longing or affection for the past,B2,abstract
+perseverance,continued effort to do or achieve something despite difficulty,B2,abstract
+resilience,the ability to recover quickly from difficulties or setbacks,B2,abstract
+vulnerability,the quality of being exposed to the possibility of being harmed,B2,abstract
+amalgam,a mixture or blend of different elements or materials,C1,concrete
+aperture,a small opening or hole in something,C1,concrete
+basalt,a dark fine-grained rock formed from solidified lava,C1,concrete
+catacomb,an underground cemetery consisting of tunnels and chambers,C1,concrete
+effigy,a sculpture or model representing a particular person,C1,concrete
+esplanade,a long flat open area next to the sea used for walking,C1,concrete
+facade,the principal front face of a large building,C1,concrete
+filament,a slender thread or fibre,C1,concrete
+granule,a small particle or grain of a substance,C1,concrete
+precipice,a very steep or overhanging rock face or cliff,C1,concrete
+adjudication,the process of making an official judgement about a problem,C1,semi-abstract
+archetype,the original model from which others are copied or on which they are based,C1,semi-abstract
+arbitration,the use of an independent person to settle a dispute out of court,C1,semi-abstract
+clientele,the customers of a business or professional person collectively,C1,semi-abstract
+cohesion,the action of forming a unified whole,C1,semi-abstract
+conglomerate,a large corporation made up of many different companies,C1,semi-abstract
+constituency,the body of voters in a specific area represented by an elected official,C1,semi-abstract
+equilibrium,a state of physical balance between opposing forces,C1,semi-abstract
+hegemony,leadership or dominance of one country or group over others,C1,semi-abstract
+jurisdiction,the official power to make legal decisions within a defined area,C1,semi-abstract
+manifesto,a public declaration of the aims and policies of a political party,C1,semi-abstract
+oligarchy,a form of government controlled by a small group of people,C1,semi-abstract
+paradigm,a typical example or standard model of something,C1,semi-abstract
+referendum,a general vote by the public on a single political question,C1,semi-abstract
+tribunal,a court of law or other body with authority to judge a specific matter,C1,semi-abstract
+acrimony,bitterness or ill feeling expressed in speech or manner,C1,abstract
+altruism,unselfish concern for the welfare and happiness of other people,C1,abstract
+anachronism,something that belongs to a different period of history than the one it exists in,C1,abstract
+antipathy,a strong feeling of dislike towards someone or something,C1,abstract
+apprehension,anxiety or fear about a future event,C1,abstract
+benevolence,the desire to do good things and help other people,C1,abstract
+catharsis,the release and relief of strong or repressed emotions,C1,abstract
+chauvinism,excessive or aggressive belief in the superiority of one's own group,C1,abstract
+condescension,an attitude of superiority towards other people,C1,abstract
+deference,respectful submission to the wishes or judgement of another,C1,abstract
+disillusionment,disappointment at discovering that something is not as good as believed,C1,abstract
+egocentrism,the tendency to think only about oneself and not about others,C1,abstract
+eloquence,the ability to speak or write fluently and persuasively,C1,abstract
+equanimity,mental calmness and composure especially in difficult situations,C1,abstract
+frugality,the quality of being careful and economical with money and resources,C1,abstract
+hubris,excessive pride or self-confidence that leads to a downfall,C1,abstract
+impunity,freedom from punishment or harmful consequences for one's actions,C1,abstract
+inertia,a tendency to remain unchanged or resist change,C1,abstract
+leniency,the quality of being more merciful or tolerant than expected,C1,abstract
+magnanimity,generosity and nobility of spirit especially towards a rival,C1,abstract
+melancholy,a feeling of pensive sadness without an obvious cause,C1,abstract
+obstinacy,the quality of being stubbornly determined to do something,C1,abstract
+pragmatism,a practical approach to problems and decisions,C1,abstract
+stoicism,the practice of enduring pain or hardship without showing one's feelings,C1,abstract
+tenacity,the quality of being determined and not giving up easily,C1,abstract
+carapace,the hard upper shell of a turtle or crustacean,C2,concrete
+cenotaph,a monument built in honour of people who are buried elsewhere,C2,concrete
+filigree,delicate ornamental work made from fine twisted gold or silver wire,C2,concrete
+gargoyle,a grotesque carved stone figure projecting from a building's roof or wall,C2,concrete
+monolith,a large single upright block of stone,C2,concrete
+ossuary,a container or room in which the bones of dead people are kept,C2,concrete
+pediment,a triangular decorative feature above a building's entrance or columns,C2,concrete
+stele,an upright stone slab bearing an inscription or carved relief,C2,concrete
+apocrypha,writings of uncertain origin that are of doubtful authenticity,C2,semi-abstract
+casuistry,the use of clever reasoning to justify questionable actions,C2,semi-abstract
+chicanery,the use of deception or trickery to achieve a goal,C2,semi-abstract
+demography,the statistical study of human populations,C2,semi-abstract
+demagoguery,political activity based on emotional appeals rather than rational argument,C2,semi-abstract
+epistemology,the branch of philosophy concerned with the theory of knowledge,C2,semi-abstract
+hagiography,a biography that treats its subject with excessive admiration,C2,semi-abstract
+jurisprudence,the theory and philosophy of law,C2,semi-abstract
+lexicography,the practice and profession of compiling dictionaries,C2,semi-abstract
+neologism,a newly coined word or expression,C2,semi-abstract
+ontology,the branch of philosophy dealing with the nature of existence,C2,semi-abstract
+taxonomy,the science of classifying living organisms into groups,C2,semi-abstract
+aberration,a departure from what is normal or expected,C2,abstract
+absolution,formal release from guilt or punishment,C2,abstract
+ambivalence,the state of having mixed or contradictory feelings about something,C2,abstract
+anomie,social instability resulting from a breakdown of standards and values,C2,abstract
+apathy,a lack of interest or enthusiasm for things generally,C2,abstract
+avarice,extreme greed for wealth or material gain,C2,abstract
+bellicosity,an eagerness and willingness to fight,C2,abstract
+blasphemy,the act of speaking with disrespect about sacred things,C2,abstract
+brevity,the quality of being brief or short in duration or expression,C2,abstract
+cacophony,a harsh discordant mixture of sounds,C2,abstract
+capitulation,the act of giving up resistance or ceasing to oppose something,C2,abstract
+circumspection,the quality of being careful and considering all possibilities before acting,C2,abstract
+clemency,mildness and mercy shown towards an offender or enemy,C2,abstract
+cognizance,knowledge or awareness of something,C2,abstract
+consternation,a feeling of anxiety and dismay,C2,abstract
+contumacy,stubborn refusal to obey or respect authority,C2,abstract
+cupidity,greed for money or possessions,C2,abstract
+diffidence,modesty and shyness caused by a lack of self-confidence,C2,abstract
+duplicity,the practice of being deceptive and behaving in two different ways,C2,abstract
+effrontery,insolent or shameless boldness,C2,abstract
+egotism,the practice of thinking and talking about oneself excessively,C2,abstract
+equivocation,the use of ambiguous language to conceal the truth,C2,abstract
+exigency,an urgent need or demand requiring immediate action,C2,abstract
+fallibility,the tendency to make mistakes or hold incorrect beliefs,C2,abstract
+ignominy,public shame and disgrace,C2,abstract
+indolence,physical laziness and an unwillingness to work,C2,abstract
+insouciance,a casual lack of concern about something,C2,abstract
+mendacity,the tendency to be dishonest and tell lies,C2,abstract
+perfidy,the state of being deceitful and untrustworthy,C2,abstract
+recalcitrance,stubborn refusal to obey instructions or authority,C2,abstract

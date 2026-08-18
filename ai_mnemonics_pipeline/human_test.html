@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Study Experiment</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+        :root {
+            --bg: #F7F4EF;
+            --surface: #FFFFFF;
+            --accent: #2D5016;
+            --accent-light: #4A7C2A;
+            --accent-pale: #EBF2E4;
+            --text: #1A1A1A;
+            --text-muted: #6B6B6B;
+            --border: #E0D9CF;
+            --baseline-bg: #F5F5F5;
+            --baseline-border: #BDBDBD;
+            --template-bg: #F0F7EA;
+            --template-border: #81C784;
+            --llm-bg: #FFFBF0;
+            --llm-border: #FFD54F;
+            --danger: #C0392B;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .app-header {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-title {
+            font-family: 'Lora', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .participant-badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 720px;
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 40px;
+            animation: fadeUp 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-family: 'Lora', serif;
+            font-size: 22px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        
+        .p-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin: 24px 0;
+        }
+
+        .p-btn {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+            background: white;
+            font-family: 'Lora', serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .p-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-pale);
+        }
+
+        .p-btn.selected {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .phase-card {
+            padding: 16px;
+            border-radius: var(--radius);
+            border: 2px solid var(--border);
+            background: white;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: left;
+        }
+
+        .phase-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-pale);
+        }
+
+        .phase-card.selected {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        .phase-card.selected .phase-sub {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .phase-title {
+            font-weight: 500;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .phase-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .info-box {
+            background: var(--accent-pale);
+            border: 1px solid #C5DFB0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 14px;
+            color: #2D5016;
+            margin: 16px 0;
+            line-height: 1.6;
+        }
+
+        .progress-wrap {
+            margin-bottom: 24px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .condition-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 16px;
+        }
+
+        .cond-baseline {
+            background: var(--baseline-bg);
+            color: #555;
+            border: 1px solid var(--baseline-border);
+        }
+
+        .cond-template {
+            background: var(--template-bg);
+            color: #2E7D32;
+            border: 1px solid var(--template-border);
+        }
+
+        .cond-llm {
+            background: var(--llm-bg);
+            color: #F57F17;
+            border: 1px solid var(--llm-border);
+        }
+
+        .word-display {
+            font-family: 'Lora', serif;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .cefr-tag {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 18px;
+        }
+
+        .definition-block {
+            background: var(--bg);
+            border-left: 3px solid var(--accent);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 18px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .mnemonic-block {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 15px;
+            line-height: 1.65;
+            font-style: italic;
+        }
+
+        .mnemonic-block.t-style {
+            background: var(--template-bg);
+            border: 1px solid var(--template-border);
+            color: #1B5E20;
+        }
+
+        .mnemonic-block.l-style {
+            background: var(--llm-bg);
+            border: 1px solid var(--llm-border);
+            color: #4A3000;
+        }
+
+        .mnemonic-label {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+            font-style: normal;
+            opacity: 0.7;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            min-height: 160px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, #E8E8E8 0%, #D0D0D0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 18px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .timer-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .timer-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            height: 100%;
+            background: var(--accent-light);
+            border-radius: 3px;
+            transition: width 1s linear;
+        }
+
+        .timer-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            min-width: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 32px;
+            border-radius: var(--radius);
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-light);
+        }
+
+        .btn-primary:disabled {
+            background: #CCC;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-pale);
+        }
+
+        .btn-sm {
+            width: auto;
+            padding: 10px 24px;
+            font-size: 14px;
+        }
+
+        .digit-display {
+            font-family: 'Lora', serif;
+            font-size: 52px;
+            font-weight: 600;
+            letter-spacing: 12px;
+            color: var(--text);
+            margin: 24px 0;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .digit-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 14px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 6px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'Lora', serif;
+            outline: none;
+            margin-bottom: 16px;
+        }
+
+        .digit-input:focus {
+            border-color: var(--accent);
+        }
+
+        .digit-feedback {
+            font-size: 14px;
+            min-height: 24px;
+            margin-bottom: 16px;
+        }
+
+        .correct {
+            color: var(--accent-light);
+        }
+
+        .wrong {
+            color: var(--danger);
+        }
+
+        .recall-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 32px 40px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .recall-word {
+            font-family: 'Lora', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .recall-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            resize: none;
+            min-height: 80px;
+            line-height: 1.5;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .recall-input:focus {
+            border-color: var(--accent);
+            background: white;
+        }
+
+        .recall-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .done-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .json-preview {
+            background: #1A1A1A;
+            color: #A8D8A8;
+            font-family: monospace;
+            font-size: 12px;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-header">
+        <div class="app-title">Vocabulary Study Experiment</div>
+        <div class="participant-badge" id="header-badge">—</div>
+    </div>
+
+    <div class="screen active" id="screen-select">
+        <div class="card" style="text-align:center">
+            <h1>Welcome</h1>
+            <p>This is a vocabulary study experiment about AI-assisted learning.<br>
+                Please select your participant number:</p>
+            <div class="p-grid" id="p-grid"></div>
+            <div class="info-box" id="select-info" style="text-align:left;display:none"></div>
+            <br>
+            <div class="phase-grid" id="phase-grid" style="display:none"></div>
+            <br>
+            <button class="btn btn-primary" id="btn-start" style="display:none;max-width:300px;margin:0 auto"
+                onclick="beginExperiment()">Begin →</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-block-intro">
+        <div class="card" style="text-align:center">
+            <h2 id="bi-title"></h2>
+            <p id="bi-desc"></p>
+            <div class="info-box" id="bi-cond"></div>
+            <br>
+            <button class="btn btn-primary" style="max-width:260px;margin:0 auto" onclick="startBlock()">Start Block
+                →</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-study">
+        <div class="progress-wrap">
+            <div class="progress-info">
+                <span id="prog-label">Card 1 of 10</span>
+                <span id="block-label">Block 1 / 3</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+            </div>
+        </div>
+        <div id="cond-badge"></div>
+        <div class="card" id="flashcard" style="margin-bottom:20px">
+            <div class="word-display" id="fc-word"></div>
+            <div class="cefr-tag" id="fc-cefr"></div>
+            <div class="definition-block" id="fc-def"></div>
+            <div id="fc-mnemonic"></div>
+            <div id="fc-image"></div>
+        </div>
+        <div class="timer-wrap">
+            <div class="timer-bar">
+                <div class="timer-fill" id="timer-fill" style="width:100%"></div>
+            </div>
+            <div class="timer-text" id="timer-text">10s</div>
+        </div>
+        <button class="btn btn-primary" id="btn-next" onclick="nextCard()" disabled>Next word →</button>
+    </div>
+
+    <div class="screen" id="screen-distractor">
+        <div class="card" style="text-align:center">
+            <h2>⏸ Short Break — Digit Span Task</h2>
+            <p>Before the next block, complete this short memory exercise.<br>
+                Memorise the digits shown, then type them in order.</p>
+            <div class="digit-display" id="dig-display">—</div>
+            <input class="digit-input" id="dig-input" type="tel" placeholder="type digits" style="display:none"
+                oninput="checkDigit()">
+            <div class="digit-feedback" id="dig-feedback"></div>
+            <p id="dig-progress" style="color:var(--text-muted);font-size:13px;margin-bottom:16px"></p>
+            <button class="btn btn-primary" id="btn-distractor" style="max-width:260px;margin:0 auto"
+                onclick="distractorStep()">Show digits</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-recall">
+        <div class="progress-wrap">
+            <div class="progress-info">
+                <span id="rec-prog-label">Word 1 of 30</span>
+                <span id="rec-phase-label">Test T0</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="rec-prog-fill" style="width:0%"></div>
+            </div>
+        </div>
+        <div class="recall-card">
+            <div class="recall-word" id="rec-word"></div>
+            <textarea class="recall-input" id="rec-input"
+                placeholder="Write the meaning of this word in your own words…" rows="3"></textarea>
+            <div class="recall-hint">Write as much as you remember. Leave blank if unsure.</div>
+        </div>
+        <button class="btn btn-primary" onclick="nextRecall()">Next →</button>
+    </div>
+
+    <div class="screen" id="screen-done">
+        <div class="card" style="text-align:center">
+            <div class="done-icon">✅</div>
+            <h2 id="done-title"></h2>
+            <p id="done-msg"></p>
+            <div class="json-preview" id="json-prev"></div>
+            <button class="btn btn-primary" style="max-width:300px;margin:0 auto" onclick="downloadJSON()">⬇ Download
+                results JSON</button>
+        </div>
+    </div>
+
+    <script>
+        const LISTS = {
+                        A: [
+                { word: "confidence", cefr: "B1", gloss: "a feeling of certainty about your own abilities", mnemonic: null, image: "out_human_test/images/00000_782412aa8b.png", mnemonic_llm: "Q&A: What is 'confidence'? It is a feeling of certainty about your own abilities. Imagine a clear visual example (no text in image).", image_llm: "out_llm_merged/images/00000_confidence.png" },
+                { word: "fern", cefr: "B1", gloss: "a plant with feathery leaves and no flowers that grows in damp places", mnemonic: null, image: "out_human_test/images/00001_c76dc3b619.png", mnemonic_llm: "A **fern** is a non-flowering plant. Think of it as the quiet, mysterious cousin to the more flamboyant, blooming plants in Professor Sprout's greenhouses, perfectly at home in the shadows of Hogwarts.", image_llm: "out_llm_merged/images/00001_fern.png" },
+                { word: "cinder", cefr: "B1", gloss: "a small piece of partly burnt coal or wood", mnemonic: null, image: "out_human_test/images/00002_99e9e9a054.png", mnemonic_llm: "A 'cinder' is a small piece of partly burned material, like what's left after a fire. Think of the ash and tiny, blackened bits that drift down from the fireplace in the Gryffindor common room after a roaring fire has died down for the night. Those are 'cinders,' small remnants of warmth and magic.", image_llm: "out_llm_merged/images/00002_cinder.png" },
+                { word: "skeleton", cefr: "B1", gloss: "the framework of bones supporting the body of a person or animal", mnemonic: null, image: "out_human_test/images/00003_d8ff991d76.png", mnemonic_llm: "A skeleton is the ultimate inner framework, like the invisible code that structures a complex video game world. Just as the game needs its underlying code to function, a body needs its skeleton to stand tall and move, providing all the essential support.", image_llm: "out_llm_merged/images/00003_skeleton.png" },
+                { word: "razor", cefr: "B1", gloss: "a sharp-edged instrument used for shaving", mnemonic: null, image: "out_human_test/images/00004_6c959891d8.png", mnemonic_llm: "Unlike a dull butter knife that just pushes things around, a razor is incredibly sharp and effective. It's the difference between trying to defeat a troll with a twig and using a fully powered 'Diffindo' spell.", image_llm: "out_llm_merged/images/00004_razor.png" },
+                { word: "pebble", cefr: "B1", gloss: "a small smooth rounded stone", mnemonic: null, image: "out_human_test/images/00005_8c46482a0b.png", mnemonic_llm: "What do you call a very small, smooth stone you might find on a beach or a riverbed? A pebble! It's not a rock, not a boulder, just a small, hand-sized pebble.", image_llm: "out_llm_merged/images/00005_pebble.png" },
+                { word: "glacier", cefr: "B1", gloss: "a large slow-moving mass of ice in a mountain valley", mnemonic: null, image: "out_human_test/images/00006_ea5e032396.png", mnemonic_llm: "A GLACIER is a vast body of ice that 'GLIDES' slowly across land, carving out valleys as it goes. Think of it as nature's own slow-motion bulldozer, perpetually moving and shaping the landscape with its immense, icy presence.", image_llm: "out_llm_merged/images/00006_glacier.png" },
+                { word: "diamond", cefr: "B1", gloss: "a very hard precious gemstone that is clear and bright", mnemonic: null, image: "out_human_test/images/00007_7f78d516d1.png", mnemonic_llm: "What's the most prized gem that sparkles with fire and light? A diamond! What's the ultimate treasure you'd find in a Gringotts vault, or perhaps hidden in a secret room at Hogwarts? A diamond!", image_llm: "out_llm_merged/images/00007_diamond.png" },
+                { word: "parliament", cefr: "B1", gloss: "the group of elected representatives who make laws in a country", mnemonic: null, image: "out_human_test/images/00008_4725971701.png", mnemonic_llm: "A parliament is a group that makes laws. Think of it like the ultimate 'Law-Making Guild' in an RPG. You join the parliament to craft the rules, decide on quests for the kingdom, and determine how resources are allocated, just as elected representatives do in a real-world parliament.", image_llm: "out_llm_merged/images/00008_parliament.png" },
+                { word: "cactus", cefr: "B1", gloss: "a plant with thick stems and sharp spines that grows in dry regions", mnemonic: null, image: "out_human_test/images/00009_1d221d3f9f.png", mnemonic_llm: "A 'CACTUS' is a succulent plant known for its thick, fleshy stems and often spiny surface. Think of it as the ultimate defensive plant, like a magical plant from the Forbidden Forest that's evolved to protect itself from all angles, perhaps even deflecting minor curses.", image_llm: "out_llm_merged/images/00009_cactus.png" },
+            ],
+                        B: [
+                { word: "cynicism", cefr: "B2", gloss: "a belief that people are motivated purely by self-interest", mnemonic: "Q&A: What is \'cynicism\'? It is a belief that people are motivated purely by self-interest.", image: "out_human_test/images/00010_3e9bcd24c7.png", mnemonic_llm: "Cynicism is that belief that people are selfish. Think of a rogue in an RPG who always assumes the quest giver has a hidden, self-serving agenda, never truly believing in altruism. They approach every interaction with suspicion, expecting to be betrayed or exploited.", image_llm: "out_llm_merged/images/00010_cynicism.png" },
+                { word: "municipality", cefr: "B2", gloss: "a town or district with its own local government", mnemonic: "Mini-story: Once upon a time, a municipality — a town with its own local government — had to make a big decision.", image: "out_human_test/images/00011_f93a48abb0.png", mnemonic_llm: "What do you call the local government unit that runs a town or city, providing public services and making local laws? It's a 'municipality,' just like how a gaming guild might manage its members, but on a much larger, official scale for an entire community.", image_llm: "out_llm_merged/images/00011_municipality.png" },
+                { word: "archipelago", cefr: "B2", gloss: "a group of islands", mnemonic: "Hook: Unlike a single island, an archipelago is a whole group of islands scattered across the sea.", image: "out_human_test/images/00012_15f13d93cc.png", mnemonic_llm: "An archipelago is a group of islands, much like a cluster of floating platforms in a challenging platformer video game. You have to jump from one to another, but if you miss, you fall into the 'water' below, just as you'd fall into the sea between islands in a real archipelago.", image_llm: "out_llm_merged/images/00012_archipelago.png" },
+                { word: "antenna", cefr: "B2", gloss: "a device for sending or receiving radio or television signals", mnemonic: "Q&A: What is \'antenna\'? It is a device for sending or receiving radio or television signals.", image: "out_human_test/images/00013_756582b0ca.png", mnemonic_llm: "An 'antenna' is like a sensory organ, a feeler. Think of a giant spider boss in a video game, its 'antennae' twitching, sensing your every move and trying to pinpoint your location through the dungeon's dark corridors. It's how it receives information.", image_llm: "out_llm_merged/images/00013_antenna.png" },
+                { word: "cobblestone", cefr: "B2", gloss: "a rounded stone used to pave roads and streets", mnemonic: "Mini-story: The old town square was lined with cobblestones — rounded stones paving every road and street.", image: "out_human_test/images/00014_ce412d2607.png", mnemonic_llm: "To remember cobblestone, think of the definition: 'a small, round stone used to cover road surfaces.' Picture a charming, old-world village in a video game, perhaps like Hogsmeade, where all the streets are paved with these distinct, bumpy stones, giving it that classic, rustic feel.", image_llm: "out_llm_merged/images/00014_cobblestone.png" },
+                { word: "prism", cefr: "B2", gloss: "a transparent block that separates white light into the colours of the spectrum", mnemonic: "Hook: Unlike a mirror, a prism is a transparent block that splits white light into all the colours of the rainbow.", image: "out_human_test/images/00015_3a6e4d57c2.png", mnemonic_llm: "What magical device at Hogwarts could reveal all the colors hidden within a single ray of sunlight, perhaps for a charms class demonstration? A prism! It's the perfect tool to show how white light is actually a magnificent blend of all the colors of the spectrum, just like a complex spell is a blend of different magical energies.", image_llm: "out_llm_merged/images/00015_prism.png" },
+                { word: "quartz", cefr: "B2", gloss: "a hard mineral found in many rocks and used in electronic devices", mnemonic: "Q&A: What is \'quartz\'? A hard mineral found in rocks, used in electronic devices like watches.", image: "out_human_test/images/00016_c2b2d94ff4.png", mnemonic_llm: "What is that common, hard, crystalline mineral often used in electronics or as a gemstone? It's 'QUARTZ'. Think of it like the basic building block for a high-tech gaming console, or the shiny, non-magical gems you might find scattered around a level in a fantasy game, waiting to be collected.", image_llm: "out_llm_merged/images/00016_quartz.png" },
+                { word: "ambiguity", cefr: "B2", gloss: "the quality of having more than one possible meaning or interpretation", mnemonic: "Mini-story: The sign read \'Fine for parking here\' — its ambiguity gave it more than one possible meaning.", image: "out_human_test/images/00017_a6485f2d11.png", mnemonic_llm: "Ambiguity means having two or more possible meanings, like when Dumbledore gives a cryptic prophecy that could be interpreted in several ways. The lack of a single clear meaning is the essence of ambiguity, leaving everyone guessing about the future of Hogwarts.", image_llm: "out_llm_merged/images/00017_ambiguity.png" },
+                { word: "deterioration", cefr: "B2", gloss: "the process of becoming worse in quality or condition", mnemonic: "Hook: Unlike improvement, deterioration is the gradual process of becoming worse in quality.", image: "out_human_test/images/00018_542181ec8f.png", mnemonic_llm: "Deterioration is like when your favorite vintage video game cartridge starts to fail. The graphics get worse, the sound cuts out, and the game itself becomes unplayable, showing a clear decline in quality and function.", image_llm: "out_llm_merged/images/00018_deterioration.png" },
+                { word: "nostalgia", cefr: "B2", gloss: "a sentimental longing or affection for the past", mnemonic: "Q&A: What is \'nostalgia\'? A sentimental longing or warm affection for the past.", image: "out_human_test/images/00019_224ccfe50e.png", mnemonic_llm: "Nostalgia is like a 'longing for the past,' similar to how a retired auror might long for their days of chasing dark wizards, or a gamer might long for the 'golden age' of their favorite RPG, wishing they could replay it for the first time.", image_llm: "out_llm_merged/images/00019_nostalgia.png" },
+            ],
+                        C: [
+                { word: "disillusionment", cefr: "C1", gloss: "disappointment at discovering that something is not as good as believed", mnemonic: "Picture peeling a shiny golden wrapper to find a cracked hollow chocolate inside — that hollow feeling is disillusionment: reality not matching your hopes.", image: "out_human_test/images/00020_2f83b1e76e.png", mnemonic_llm: "Disillusionment is the feeling of disappointment when a previously held belief, especially a positive one, proves to be false or not as good as expected. Think of a gamer who believed a highly anticipated new Hogwarts Legacy expansion would be amazing, only to find it buggy and boring, leading to profound disappointment.", image_llm: "out_llm_merged/images/00020_disillusionment.png" },
+                { word: "arbitration", cefr: "C1", gloss: "the use of an independent person to settle a dispute out of court", mnemonic: "Picture an \'arbiter\' — a wise referee in a striped shirt stepping between two arguing teams — arbitration is letting that neutral ref make the final call.", image: "out_human_test/images/00021_1748b21606.png", mnemonic_llm: "Arbitration is like having a neutral, third-party judge resolve a conflict. Think of it as a magical court at Hogwarts where Professor McGonagall steps in to mediate a disagreement between students, ensuring a just and impartial decision without a full trial.", image_llm: "out_llm_merged/images/00021_arbitration.png" },
+                { word: "melancholy", cefr: "C1", gloss: "a feeling of pensive sadness without an obvious cause", mnemonic: "Think of a lone violin playing in an empty hall at dusk — melancholy is that quiet, unexplained sadness drifting over you like autumn mist.", image: "out_human_test/images/00022_f76e6ea3bf.png", mnemonic_llm: "Melancholy describes a state of pensive sadness, a deep gloominess. Think of when your favorite game has an ending that isn't happy, leaving you with a lingering, quiet sorrow, a true melancholy feeling.", image_llm: "out_llm_merged/images/00022_melancholy.png" },
+                { word: "impunity", cefr: "C1", gloss: "freedom from punishment or harmful consequences for one\'s actions", mnemonic: "Hear \'im-PUNI-ty\' — PUNI sounds like \'punish\'. Impunity means the punishment is removed: acting with zero consequences.", image: "out_human_test/images/00023_6c7cd4a418.png", mnemonic_llm: "Impunity is the freedom from punishment or harm, like a cheat code in a video game that grants invincibility. It lets you break all the rules and face no consequences, making you feel like a powerful wizard with no need to fear Dementors or detention.", image_llm: "out_llm_merged/images/00023_impunity.png" },
+                { word: "magnanimity", cefr: "C1", gloss: "generosity and nobility of spirit especially towards a rival", mnemonic: "MAGNA (great) + ANIMUS (spirit) = magnanimity. A conquering king who spares his enemy and offers a feast — that noble bigheartedness.", image: "out_human_test/images/00024_04a0cc6ea3.png", mnemonic_llm: "To remember magnanimity, think of the 'magnitude' of someone's spirit Р Р†Р вЂљРІР‚Сљ how large and noble their heart is. It's the quality of being incredibly generous and forgiving, like Dumbledore always giving second chances, even to those who oppose him, demonstrating a truly grand and generous spirit.", image_llm: "out_llm_merged/images/00024_magnanimity.png" },
+                { word: "deference", cefr: "C1", gloss: "respectful submission to the wishes or judgement of another", mnemonic: "Picture an apprentice who always steps aside and says \'after you\' to the master — that respectful step-back is deference.", image: "out_human_test/images/00025_5b741db9d8.png", mnemonic_llm: "How do you show respect to someone of higher authority or greater experience? You show deference. For instance, when Professor McGonagall enters the Great Hall, students immediately quiet down and show deference to her presence and position.", image_llm: "out_llm_merged/images/00025_deference.png" },
+                { word: "altruism", cefr: "C1", gloss: "unselfish concern for the welfare and happiness of other people", mnemonic: "Picture a superhero called \'Al True-ism\' who never keeps the reward — always gives it to others. Altruism is caring purely for others.", image: "out_human_test/images/00026_6fc55fb67a.png", mnemonic_llm: "Unlike a Slytherin seeking power only for themselves, altruism is like a Gryffindor sacrificing their points to help another house win the House Cup. It's the opposite of selfishness, focusing on others' welfare.", image_llm: "out_llm_merged/images/00026_altruism.png" },
+                { word: "cohesion", cefr: "C1", gloss: "the action of forming a unified whole", mnemonic: "Imagine magnets clicking into one solid block — cohesion is that invisible force pulling parts into a unified, inseparable whole.", image: "out_human_test/images/00027_d7f7c9614f.png", mnemonic_llm: "Cohesion is all about things sticking together. Think of a perfectly crafted video game level where every puzzle piece and environmental detail fits seamlessly, making the whole experience feel unified and connected, not disjointed. That's strong cohesion.", image_llm: "out_llm_merged/images/00027_cohesion.png" },
+                { word: "antipathy", cefr: "C1", gloss: "a strong feeling of dislike towards someone or something", mnemonic: "ANTI (against) + PATHY (feeling) = antipathy. If empathy is feeling WITH someone, antipathy is feeling AGAINST them.", image: "out_human_test/images/00028_e753427434.png", mnemonic_llm: "Antipathy is a deep-seated feeling of dislike or aversion. Think of the ANTIPATHY between Harry Potter and Voldemort Р Р†Р вЂљРІР‚Сљ a powerful, mutual hatred that drives the entire series.", image_llm: "out_llm_merged/images/00028_antipathy.png" },
+                { word: "eloquence", cefr: "C1", gloss: "the ability to speak or write fluently and persuasively", mnemonic: "Picture a golden-voiced orator whose words flow like a river sweeping the crowd along — that magnetic fluid power is eloquence.", image: "out_human_test/images/00029_b7a01e27c6.png", mnemonic_llm: "Eloquence is the art of speaking or writing with persuasiveness and grace. Think of Professor Dumbledore's speeches; his 'eloquence' always captivated the students, making even the most complex ideas seem clear and inspiring.", image_llm: "out_llm_merged/images/00029_eloquence.png" },
+            ]
+        };
+
+        const LATIN = [
+            ['baseline', 'template', 'llm'],   // P01
+            ['baseline', 'llm', 'template'],   // P02
+            ['template', 'baseline', 'llm'],   // P03
+            ['template', 'llm', 'baseline'],   // P04
+            ['llm', 'baseline', 'template'],   // P05
+            ['llm', 'template', 'baseline'],   // P06
+            ['baseline', 'template', 'llm'],   // P07
+            ['baseline', 'llm', 'template'],   // P08
+            ['template', 'baseline', 'llm'],   // P09
+            ['template', 'llm', 'baseline'],   // P10
+            ['llm', 'baseline', 'template'],   // P11
+            ['llm', 'template', 'baseline'],   // P12
+        ];
+
+        
+        let PID = null;           
+        let PHASE = null;         // 'study' | 'T0' | 'T3' | 'T7'
+        let BLOCKS = [];         
+        let ALL_SHUFFLED = [];    // 30 words shuffled for recall
+
+        let curBlock = 0, curCard = 0;
+        let timerInt = null, timerSec = 10;
+
+        let digStep = 0, digRound = 0, digDone = false, digCurrent = '';
+        let nextBlockAfterDig = 0;
+
+        let recallIdx = 0;
+        let results = {};
+
+        (function buildGrid() {
+            const grid = document.getElementById('p-grid');
+            for (let i = 1; i <= 12; i++) {
+                const b = document.createElement('button');
+                b.className = 'p-btn';
+                b.textContent = 'P' + String(i).padStart(2, '0');
+                b.onclick = () => selectParticipant(i);
+                grid.appendChild(b);
+            }
+        })();
+
+        function selectParticipant(n) {
+            PID = n;
+            document.querySelectorAll('.p-btn').forEach((b, i) =>
+                b.classList.toggle('selected', i + 1 === n));
+            document.getElementById('header-badge').textContent = 'P' + String(n).padStart(2, '0');
+
+            const row = LATIN[n - 1];
+            document.getElementById('select-info').style.display = 'block';
+            document.getElementById('select-info').innerHTML =
+                `<strong>Your assignment (P${String(n).padStart(2, '0')}):</strong><br>
+     List A (B1 words) → <strong>${row[0]}</strong> &nbsp;|&nbsp;
+     List B (B2 words) → <strong>${row[1]}</strong> &nbsp;|&nbsp;
+     List C (C1 words) → <strong>${row[2]}</strong>`;
+
+            
+            const pg = document.getElementById('phase-grid');
+            pg.style.display = 'grid';
+            pg.innerHTML = '';
+            const phases = [
+                { id: 'study', title: '📚 Study Session', sub: 'Day 0 — learn the words' },
+                { id: 'T0', title: '✏️ Recall Test T0', sub: 'Immediately after study' },
+                { id: 'T3', title: '📅 Recall Test T3', sub: 'Day 3' },
+                { id: 'T7', title: '📅 Recall Test T7', sub: 'Day 7' },
+            ];
+            phases.forEach(ph => {
+                const d = document.createElement('div');
+                d.className = 'phase-card';
+                d.innerHTML = `<div class="phase-title">${ph.title}</div><div class="phase-sub">${ph.sub}</div>`;
+                d.onclick = () => {
+                    document.querySelectorAll('.phase-card').forEach(c => c.classList.remove('selected'));
+                    d.classList.add('selected');
+                    PHASE = ph.id;
+                    document.getElementById('btn-start').style.display = 'flex';
+                };
+                pg.appendChild(d);
+            });
+        }
+
+        function beginExperiment() {
+            if (!PID || !PHASE) return;
+            buildBlocks();
+            if (PHASE === 'study') {
+                showBlockIntro(0);
+            } else {
+                startRecall();
+            }
+        }
+
+        
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function buildBlocks() {
+            const row = LATIN[PID - 1]; // [condA, condB, condC]
+            const keys = ['A', 'B', 'C'];
+            BLOCKS = keys.map((k, i) =>
+                shuffle(LISTS[k].map(w => ({ ...w, condition: row[i] })))
+            );
+            ALL_SHUFFLED = shuffle([...BLOCKS[0], ...BLOCKS[1], ...BLOCKS[2]]);
+        }
+
+        const BLOCK_DESC = [
+            'You will study 10 words. Read each card carefully for at least 10 seconds.',
+            'You will study 10 more words. Each card includes a mnemonic aid — use it!',
+            'Final study block. 10 words with mnemonic aids — try to visualise each one.',
+        ];
+        const COND_INFO = {
+            baseline: '📄 <strong>Baseline:</strong> definition only — no mnemonic, no image.',
+            template: '🟢 <strong>Template mnemonic:</strong> definition + structured mnemonic aid + image.',
+            llm: '🟡 <strong>LLM mnemonic:</strong> definition + AI-generated mnemonic + image.',
+        };
+
+        function showBlockIntro(idx) {
+            curBlock = idx; curCard = 0;
+            const cond = BLOCKS[idx][0].condition;
+            document.getElementById('bi-title').textContent = `Block ${idx + 1} of 3`;
+            document.getElementById('bi-desc').textContent = BLOCK_DESC[idx];
+            document.getElementById('bi-cond').innerHTML = COND_INFO[cond];
+            showScreen('screen-block-intro');
+        }
+
+        function startBlock() { showCard(); showScreen('screen-study'); }
+        function showCard() {
+            const item = BLOCKS[curBlock][curCard];
+            const total = BLOCKS[curBlock].length;
+
+            document.getElementById('prog-label').textContent = `Card ${curCard + 1} of ${total}`;
+            document.getElementById('block-label').textContent = `Block ${curBlock + 1} / 3`;
+            document.getElementById('prog-fill').style.width = ((curCard / total) * 100) + '%';
+
+            const cls = { baseline: 'cond-baseline', template: 'cond-template', llm: 'cond-llm' };
+            const lbl = { baseline: '📄 Definition Only', template: '🟢 Template Mnemonic', llm: '🟡 LLM Mnemonic' };
+            document.getElementById('cond-badge').innerHTML =
+                `<div class="condition-label ${cls[item.condition]}">${lbl[item.condition]}</div>`;
+
+            document.getElementById('fc-word').textContent = item.word;
+            document.getElementById('fc-cefr').textContent = `CEFR ${item.cefr}`;
+            document.getElementById('fc-def').textContent = item.gloss;
+
+            const mn = document.getElementById('fc-mnemonic');
+            var useMnem = item.condition === 'baseline' ? null : (item.condition === 'llm' ? (item.mnemonic_llm || item.mnemonic) : item.mnemonic);
+            if (useMnem) {
+                const s = item.condition === 'template' ? 't-style' : 'l-style';
+                mn.innerHTML = '<div class="mnemonic-block ' + s + '"><div class="mnemonic-label">🧠 Mnemonic</div>' + useMnem + '</div>';
+            } else { mn.innerHTML = ''; }
+
+            const im = document.getElementById('fc-image');
+            var useImg = item.condition === 'baseline' ? null : (item.condition === 'llm' ? (item.image_llm || item.image) : item.image);
+            if (useImg) {
+                im.innerHTML = '<img src="' + useImg + '" style="width:100%;max-height:240px;object-fit:cover;border-radius:8px;border:1px solid var(--border);margin-bottom:18px" alt="' + item.word + '">';
+            } else {
+                im.innerHTML = '';
+            }
+
+            startTimer(10);
+        }
+
+        function startTimer(s) {
+            clearInterval(timerInt);
+            timerSec = s;
+            document.getElementById('btn-next').disabled = true;
+            document.getElementById('timer-fill').style.width = '100%';
+            document.getElementById('timer-text').textContent = s + 's';
+            timerInt = setInterval(() => {
+                timerSec--;
+                document.getElementById('timer-fill').style.width = ((timerSec / s) * 100) + '%';
+                document.getElementById('timer-text').textContent = timerSec + 's';
+                if (timerSec <= 0) {
+                    clearInterval(timerInt);
+                    document.getElementById('btn-next').disabled = false;
+                    document.getElementById('timer-text').textContent = '✓';
+                }
+            }, 1000);
+        }
+
+        function nextCard() {
+            clearInterval(timerInt);
+            curCard++;
+            if (curCard >= BLOCKS[curBlock].length) {
+                if (curBlock < 2) {
+                    nextBlockAfterDig = curBlock + 1;
+                    startDistractor();
+                } else {
+                    PHASE === 'study' ? (PHASE = 'T0', startRecall()) : startRecall();
+                }
+            } else { showCard(); }
+        }
+
+    
+        function startDistractor() {
+            digStep = 0; digRound = 0; digDone = false;
+            document.getElementById('dig-display').textContent = '—';
+            document.getElementById('dig-input').style.display = 'none';
+            document.getElementById('dig-input').value = '';
+            document.getElementById('dig-feedback').textContent = '';
+            document.getElementById('btn-distractor').textContent = 'Show digits';
+            document.getElementById('dig-progress').textContent = 'Round 1 of 5';
+            showScreen('screen-distractor');
+        }
+
+        function distractorStep() {
+            if (digDone) { showBlockIntro(nextBlockAfterDig); return; }
+
+            if (digStep === 0) {
+                const len = Math.min(4 + Math.floor(digRound / 2), 7);
+                digCurrent = Array.from({ length: len }, () => Math.floor(Math.random() * 10)).join('');
+                document.getElementById('dig-display').textContent = digCurrent;
+                document.getElementById('dig-input').style.display = 'none';
+                document.getElementById('dig-feedback').textContent = 'Memorise these digits…';
+                document.getElementById('btn-distractor').textContent = "Ready — hide them";
+                digStep = 1;
+            } else if (digStep === 1) {
+                document.getElementById('dig-display').textContent = '?';
+                const inp = document.getElementById('dig-input');
+                inp.style.display = 'block'; inp.value = ''; inp.focus();
+                document.getElementById('dig-feedback').textContent = 'Type the digits:';
+                document.getElementById('btn-distractor').textContent = 'Submit';
+                digStep = 2;
+            } else {
+                const ans = document.getElementById('dig-input').value.trim();
+                document.getElementById('dig-feedback').innerHTML = ans === digCurrent
+                    ? '<span class="correct">✓ Correct!</span>'
+                    : `<span class="wrong">✗ The digits were: ${digCurrent}</span>`;
+                digRound++;
+                if (digRound >= 5) {
+                    digDone = true;
+                    document.getElementById('btn-distractor').textContent = 'Continue to next block →';
+                    document.getElementById('dig-progress').textContent = 'All rounds complete!';
+                } else {
+                    document.getElementById('dig-progress').textContent = `Round ${digRound + 1} of 5`;
+                    document.getElementById('btn-distractor').textContent = 'Next round';
+                    digStep = 0;
+                }
+            }
+        }
+        function checkDigit() { }
+        function startRecall() {
+            recallIdx = 0;
+            results = {
+                participant: 'P' + String(PID).padStart(2, '0'),
+                phase: PHASE,
+                latin_square: LATIN[PID - 1],
+                timestamp: new Date().toISOString(),
+                responses: []
+            };
+            showRecallCard();
+            showScreen('screen-recall');
+        }
+
+        function showRecallCard() {
+            const item = ALL_SHUFFLED[recallIdx];
+            const total = ALL_SHUFFLED.length;
+            document.getElementById('rec-prog-label').textContent = `Word ${recallIdx + 1} of ${total}`;
+            document.getElementById('rec-phase-label').textContent = `Test ${PHASE}`;
+            document.getElementById('rec-prog-fill').style.width = ((recallIdx / total) * 100) + '%';
+            document.getElementById('rec-word').textContent = item.word;
+            document.getElementById('rec-input').value = '';
+            document.getElementById('rec-input').focus();
+        }
+
+        function nextRecall() {
+            const item = ALL_SHUFFLED[recallIdx];
+            results.responses.push({
+                word: item.word, cefr: item.cefr, condition: item.condition,
+                response: document.getElementById('rec-input').value.trim(),
+                score: null
+            });
+            recallIdx++;
+            if (recallIdx >= ALL_SHUFFLED.length) showDone();
+            else showRecallCard();
+        }
+
+        function showDone() {
+            const next = { study: 'T0 (immediately)', T0: 'T3 (in 3 days)', T3: 'T7 (in 4 more days)', T7: '— experiment complete!' };
+            const pid = 'P' + String(PID).padStart(2, '0');
+            document.getElementById('done-title').textContent =
+                PHASE === 'T7' ? 'Experiment complete! 🎉' : `${PHASE} test complete — thank you!`;
+            document.getElementById('done-msg').textContent = PHASE === 'T7'
+                ? `Thank you ${pid}! Please download and send the JSON file to the experimenter.`
+                : `${pid}, please download the JSON file and send it to the experimenter. Next session: ${next[PHASE]}.`;
+            document.getElementById('json-prev').textContent =
+                JSON.stringify(results, null, 2).slice(0, 800) + '\n…';
+            showScreen('screen-done');
+        }
+
+        function downloadJSON() {
+            const pid = 'P' + String(PID).padStart(2, '0');
+            const blob = new Blob([JSON.stringify(results, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `results_${pid}_${PHASE}_${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+
+# Generated pipeline outputs (images, Anki decks, run results)
+out_*/
+*.apkg
+Human_evaluation_results/

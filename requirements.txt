@@ -1,0 +1,12 @@
+﻿torch
+torchvision
+torchaudio
+diffusers
+transformers
+sentence-transformers
+accelerate
+safetensors
+pillow
+genanki
+requests
+google-genai
